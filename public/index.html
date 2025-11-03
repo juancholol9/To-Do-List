@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📝 My To-Do List</h1>
+      <p class="subtitle">Stay organized and productive</p>
+    </header>
+
+    <!-- Add Task Form -->
+    <div class="task-form-container">
+      <form id="taskForm">
+        <input
+          type="text"
+          id="taskTitle"
+          placeholder="What needs to be done?"
+          required
+          autocomplete="off"
+        >
+        <textarea
+          id="taskDescription"
+          placeholder="Add a description (optional)"
+          rows="2"
+        ></textarea>
+        <button type="submit" class="btn btn-primary" id="submitBtn">
+          <span id="submitBtnText">Add Task</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="cancelBtn" style="display: none;">
+          Cancel
+        </button>
+      </form>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="filter-container">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">Active</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+    </div>
+
+    <!-- Task List -->
+    <div id="taskList" class="task-list">
+      <p class="loading">Loading tasks...</p>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state" style="display: none;">
+      <p>🎉 No tasks yet. Add one to get started!</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
